@@ -1,0 +1,17 @@
+{
+  "name": "chainchecker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Checks whether a website's certificate chain contains P-256 CA keys (Chrome rejects those from 2027-03-15).",
+  "scripts": {
+    "dev": "netlify dev",
+    "test": "node scripts/test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}

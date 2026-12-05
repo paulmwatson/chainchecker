@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="author" content="Paul Watson (github@paulmwatson.com)">
+<link rel="author" href="https://paulmwatson.com">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Certificate Chain Check for the 15 March 2027 Chrome deadline</title>
+<meta name="description" content="Check your website's SSL/TLS certificate chain, key types and expiry against Chrome's P-256 CA key cutoff on 15 March 2027.">
+<link rel="canonical" href="https://chaincheck.paulmwatson.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Certificate Chain Check">
+<meta property="og:title" content="Is your certificate chain ready for 2027?">
+<meta property="og:description" content="Check any website's certificate chain for P-256 CA keys before Chrome's 15 March 2027 cutoff.">
+<meta property="og:url" content="https://chaincheck.paulmwatson.com/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://chaincheck.paulmwatson.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Certificate Chain Check: Is your certificate chain ready for 2027? Check for P-256 CA keys before Chrome's 15 March 2027 cutoff.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Is your certificate chain ready for 2027?">
+<meta name="twitter:description" content="Check any website's certificate chain for P-256 CA keys before Chrome's 15 March 2027 cutoff.">
+<meta name="twitter:image" content="https://chaincheck.paulmwatson.com/og.png">
+<meta name="twitter:image:alt" content="Certificate Chain Check: Is your certificate chain ready for 2027?">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="wrap">
+  <img class="logo" src="/favicon.svg" alt="" width="32" height="32">
+  <h1 id="site-name">Certificate Chain Check</h1>
+</header>
+
+<main class="wrap">
+  <form id="form">
+    <label for="host" class="visually-hidden">Website to check</label>
+    <div class="row">
+      <input id="host" type="text" name="host" placeholder="example.com" inputmode="url" enterkeyhint="go"
+             autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"
+             required>
+      <button id="go" type="submit">Check</button>
+    </div>
+  </form>
+
+  <output id="result"></output>
+
+  <section class="explain">
+    <h2>What does this check?</h2>
+    <p>A website proves it is genuine with a certificate, vouched for by a chain of trusted organisations called certificate authorities (CAs). Each link in that chain is secured with a digital key. From 15 March 2027, Chrome plans to stop trusting chains where one of those CA keys is of a type called P-256 (also written "EC 256"). Older RSA keys and the stronger P-384 type are fine. Source: <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" rel="noopener">Chrome Security Team announcement</a>.</p>
+    <p>This page looks up the chain a website sends to browsers and shows the type of key in each link.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  Made by <a href="https://paulmwatson.com">paulmwatson.com</a>
+</footer>
+
+<template id="t-verdict">
+  <div class="verdict">
+    <h2><span class="icon" aria-hidden="true" data-slot="icon"></span><span data-slot="title"></span></h2>
+    <p data-slot="text"></p>
+  </div>
+</template>
+
+<template id="t-chain">
+  <div class="card"><h3>Certificate Chain</h3><ol class="chain" role="list"></ol></div>
+</template>
+
+<template id="t-cert">
+  <li class="cert">
+    <span class="role" data-slot="role"></span>
+    <span class="name" data-slot="name"></span>
+    <span class="key" data-slot="key"></span>
+    <dl class="fields">
+      <div class="field wide"><dt>Issued by</dt><dd data-slot="issuer"></dd></div>
+      <div class="field" data-leaf><dt>Valid from</dt><dd class="nowrap" data-slot="from"></dd></div>
+      <div class="field"><dt>Expires</dt><dd class="nowrap" data-slot="expires"></dd></div>
+      <div class="field" data-leaf><dt>Lifetime</dt><dd data-slot="lifetime"></dd></div>
+    </dl>
+    <p class="cert-flag" data-slot="flag" hidden><span aria-hidden="true">✕ </span>P-256 CA key. Chrome intends to stop trusting this from 15 March 2027.</p>
+  </li>
+</template>
+
+<template id="t-freshness">
+  <div class="freshness">
+    <span class="note" data-slot="text"></span>
+    <button class="secondary" type="button">Check again</button>
+  </div>
+</template>
+
+<template id="t-loading">
+  <progress aria-label="Checking the certificate chain"></progress>
+</template>
+
+<template id="t-error">
+  <div class="verdict err"><h2>Could not check</h2><p data-slot="text"></p></div>
+</template>
+
+<script src="/index.js"></script>
+</body>
+</html>

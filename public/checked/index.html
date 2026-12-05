@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Paul Watson (github@paulmwatson.com)">
+<link rel="author" href="https://paulmwatson.com">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Checked sites</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="wrap">
+  <img class="logo" src="/favicon.svg" alt="" width="32" height="32">
+  <h1>Checked sites</h1>
+</header>
+
+<main class="wrap">
+  <output id="out"><progress aria-label="Loading"></progress></output>
+</main>
+
+<footer class="wrap">
+  Made by <a href="https://paulmwatson.com">paulmwatson.com</a>
+</footer>
+
+<template id="t-list">
+  <div class="card"><ul class="list"></ul></div>
+</template>
+
+<template id="t-item">
+  <li>
+    <a data-slot="host"></a>
+    <span class="meta">
+      <span data-slot="summary"></span> · <time data-slot="when"></time> · <a class="raw">JSON</a>
+    </span>
+  </li>
+</template>
+
+<script type="module" src="/checked/checked.js"></script>
+</body>
+</html>
