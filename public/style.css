@@ -148,3 +148,6 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   .verdict, .card, .key { border-color: CanvasText; }
   button { border: 1px solid ButtonText; }
 }
+
+html[data-pending] .example,
+main:has(#result > *) .example { display: none; }
