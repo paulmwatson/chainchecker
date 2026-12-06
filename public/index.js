@@ -63,8 +63,7 @@ function freshness(r) {
     : seconds < 3600
       ? relative.format(-Math.round(seconds / 60), 'minute')
       : relative.format(-Math.round(seconds / 3600), 'hour');
-  const text = r.cached && when !== 'just now' ? `Checked ${when}.` : `Checked ${when} (live) · ${r.protocol}`;
-  const node = fromTemplate('t-freshness', { text });
+  const node = fromTemplate('t-freshness', { text: `Checked ${when}.` });
   node.querySelector('button').addEventListener('click', () => check(r.host, true));
   return node;
 }
